@@ -1,6 +1,6 @@
 ---
 categories: ["AI", "t3 code", "developer tools"]
-published: 2026-12-05T13:00:00Z
+published: 2026-12-08T13:00:00Z
 draft: true
 title: "T3 Code: Setting Up Projects"
 url: '/t3-code-projects'

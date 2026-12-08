@@ -1,6 +1,6 @@
 ---
 categories: ["tailscale", "networking", "developer tools"]
-published: 2026-12-09T13:00:00Z
+published: 2026-12-10T13:00:00Z
 draft: true
 title: "Tailscale: Securely Connect All of Your Machines (and Use It as a VPN)"
 url: '/tailscale-setup'

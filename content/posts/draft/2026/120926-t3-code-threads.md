@@ -1,6 +1,6 @@
 ---
 categories: ["AI", "t3 code", "developer tools"]
-published: 2026-12-06T13:00:00Z
+published: 2026-12-09T13:00:00Z
 draft: true
 title: "T3 Code: Using Threads"
 url: '/t3-code-threads'

@@ -1,6 +1,6 @@
 ---
 categories: ["AI", "t3 code", "developer tools", "tailscale"]
-published: 2026-12-10T13:00:00Z
+published: 2026-12-11T13:00:00Z
 draft: true
 title: "T3 Code: Linking Multiple Machines Together"
 url: '/t3-code-linked-environments'
