@@ -1,0 +1,22 @@
+{{- /*
+  Shows its content only once the post at the given URL is published.
+  Use it for whole sentences, like a "Next up" line. For a link in the middle
+  of a sentence, use postlink instead.
+
+  Usage:
+    {{< ifpublished "/t3-code-threads" >}}Next up, [Using Threads](/t3-code-threads).{{< /ifpublished >}}
+
+  Optional "else" shows different wording until the post is published:
+    {{< ifpublished url="/t3-code-threads" else="More on threads in an upcoming post." >}}Next up, [Using Threads](/t3-code-threads).{{< /ifpublished >}}
+
+  The url is the post's url front matter. A #section on the end is ignored.
+  Hugo doesn't allow mixing named and positional parameters, so use url="..."
+  whenever you also use else.
+*/ -}}
+{{- $url := "" -}}
+{{- if .IsNamedParams }}{{ $url = .Get "url" }}{{ else }}{{ $url = .Get 0 }}{{ end -}}
+{{- if partial "is-published.html" $url -}}
+  {{- .Inner | .Page.RenderString -}}
+{{- else -}}
+  {{- with .Get "else" }}{{ . | $.Page.RenderString }}{{ end -}}
+{{- end -}}

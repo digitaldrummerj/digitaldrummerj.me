@@ -571,6 +571,30 @@ th, td, tr {
     padding: 10px;
 }
 
+/* Keep tables inside the page on phones */
+@media only screen and (max-width:767px) {
+  table {
+    font-size: 16px;
+  }
+  th, td {
+    padding: 6px;
+  }
+  /* Long inline code (not code blocks) can wrap instead of widening the page */
+  :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media only screen and (max-width:359px) {
+  table {
+    font-size: 15px;
+  }
+  th, td {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+}
+
 .tagcloud03 {
 	 margin-bottom: 50px;
    text-align: center

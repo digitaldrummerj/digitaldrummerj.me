@@ -4,6 +4,20 @@ img {
     margin: 0 auto;
 }
 
+/* Shrink one image on desktop by putting {.img-75} (or .img-50 / .img-60) on the line under it.
+   Phones keep every image full width. */
+@media only screen and (min-width:768px) {
+    .post-content .img-50 img {
+        max-width: 50%;
+    }
+    .post-content .img-60 img {
+        max-width: 60%;
+    }
+    .post-content .img-75 img {
+        max-width: 75%;
+    }
+}
+
 .intro-header {
     background-color: #4b56a8;
 }

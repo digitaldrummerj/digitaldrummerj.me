@@ -36,6 +36,9 @@ enableRobotsTXT = true
   # Allow HTML to be included from Markdown files
   [markup.goldmark.renderer]
     unsafe = true
+  # Allow {.class} on the line after a block, e.g. {.img-75} under an image to shrink it
+  [markup.goldmark.parser.attribute]
+    block = true
   [markup.highlight]
     anchorLineNos = false
     codeFences = true

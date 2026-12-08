@@ -1,0 +1,10 @@
+{{- /*
+  Returns true when the post at the given URL is part of this build.
+  Pass the post's url front matter. A #section on the end is ignored.
+
+  Production builds leave out drafts and posts with a future date, so this is
+  false until the daily build after the post's publish date.
+*/ -}}
+{{- $url := index (split . "#") 0 -}}
+{{- $url = printf "/%s/" (strings.Trim $url "/") -}}
+{{- return gt (len (where site.RegularPages "RelPermalink" $url)) 0 -}}

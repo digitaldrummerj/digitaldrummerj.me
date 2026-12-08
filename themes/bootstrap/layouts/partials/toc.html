@@ -1,4 +1,7 @@
 {{ if .Params.toc }}
+{{- /* tocStart / tocEnd in front matter set which heading levels show (default H2 to H3) */ -}}
+{{- $start := .Params.tocStart | default 2 -}}
+{{- $end := .Params.tocEnd | default 3 }}
 <h4>In This Article</h4>
-<aside>{{ .TableOfContents }}</aside>
+<aside>{{ .Fragments.ToHTML $start $end false }}</aside>
 {{ end }}
