@@ -1,0 +1,204 @@
+---
+categories: ["AI", "t3 code", "developer tools", "tailscale"]
+published: 2026-12-10T13:00:00Z
+draft: true
+title: "T3 Code: Linking Multiple Machines Together"
+url: '/t3-code-linked-environments'
+series: ["Setting Up T3 Code"]
+toc: true
+---
+
+T3 Code is great on a single computer, but linking your machines together is where it really pulls away from the vendor apps. Once your machines are linked, every thread on every machine shows up in one sidebar, and your agents can start, message, and hand off work to threads running on your other machines.
+
+In this post I am going to walk through how I link my machines together: running T3 Code as a background service on the machines I don't sit in front of, pairing them with the desktop app, configuring them from the desktop app, and linking them so the agents can work across all of them.
+
+<!--more-->
+
+## What You Get When Your Machines Are Linked
+
+- You see the threads from all of your machines in one place.
+- An agent on one machine can start, message, and hand work off to threads on another machine.
+- You can move a thread, including its uncommitted changes, to another machine with **Continue on another machine**. This is great when you need to shut the laptop and want the work to keep going on your desktop. I cover it in [Move a Thread to Another Machine](/t3-code-threads#move-a-thread-to-another-machine).
+
+You only need the T3 Code desktop app installed on the machines that you physically sit in front of and work with T3 Code on. For me, that is my main desktop that I use when I am in the office and my travel laptop. The rest of your machines don't need the desktop app installed at all. They run T3 Code as a background service, and you configure them and sign in to their providers from the desktop app.
+
+## Prerequisites
+
+Before you start, you need:
+
+1. **The T3 Code desktop app installed and configured** on the machine you sit in front of. See [the first post in this series](/t3-code-setup).
+1. **Tailscale** installed and connected on every machine, with MagicDNS and HTTPS certificates turned on for your tailnet. See [Tailscale: Securely Connect All of Your Machines](/tailscale-setup) for how I set up Tailscale, and read the note about machine names before you turn on HTTPS certificates.
+
+### T3 Connect or Tailscale?
+
+T3 Code has two ways to connect your machines:
+
+- **T3 Connect** is T3 Code's own service. You sign in, and it connects your machines through a secure tunnel without any extra software. A free account can link up to **3 machines** (your phones and browsers don't count). Linking a paid T3 Chat account raises that to 10 on Pro or 100 on Premier.
+- **Tailscale** connects the machines over your own tailnet using each machine's MagicDNS name and Tailscale HTTPS certificate. There is no machine limit, and it doesn't depend on T3's service being up.
+
+I have more than 3 machines, so I link everything over Tailscale, and that is what the rest of this post covers. A couple of features, like [guest links](/t3-code-threads#sharing-a-thread-with-guest-links) and mobile push notifications, still need T3 Connect, so you may end up using both.
+
+{{< alert class="warning" >}}
+**Note:** T3 Code only accepts a link over `https`, or over plain `http` to a Tailscale `*.ts.net` name. Plain LAN IP addresses and `100.x.y.z` Tailscale IP addresses are refused, because the link's credentials would be sent unencrypted. This is why every machine needs Tailscale with MagicDNS and HTTPS certificates turned on.
+{{</alert>}}
+
+## Set Up the Service on Each Background Machine
+
+Do these steps on every machine that will run the T3 service. These machines don't need the desktop app installed.
+
+1. Install Node. I use [fnm](https://github.com/schniz/fnm) so I can switch between Node versions.
+
+    **macOS**
+
+    ```shell
+    brew install fnm
+    ```
+
+    **Windows**
+
+    ```powershell
+    winget install Schniz.fnm
+    ```
+
+1. [Set up your shell for fnm](https://github.com/schniz/fnm#shell-setup).
+1. Install Node 26, use it, and make it the default.
+
+    ```shell
+    fnm install 26
+    fnm use 26
+    fnm default 26
+    ```
+
+1. Install the T3 service.
+
+    ```shell
+    npx t3 service install
+    ```
+
+1. Create `~/.t3/service.env` with the following lines.
+
+    ```text
+    T3CODE_LAN=true
+    T3CODE_HOST=0.0.0.0
+    T3CODE_TAILSCALE_SERVE=true
+    ```
+
+    If you want to turn off telemetry on this machine, add this line too. The background service doesn't read your shell profile, so the steps in [Disable Telemetry](/t3-code-setup#disable-telemetry) don't work here. `service.env` is where the service gets its [environment variables](https://github.com/pingdotgg/t3code/blob/main/docs/user/background-service.md#configure-the-service-environment).
+
+    ```text
+    T3CODE_TELEMETRY_ENABLED=false
+    ```
+
+1. Start the service.
+
+    ```shell
+    npx t3 up --lan
+    ```
+
+    If you change `service.env` later, run `npx t3 service restart` to pick up the changes.
+
+1. Rinse and repeat for each machine that you won't be sitting in front of.
+
+## Pair the Machines
+
+1. On each background machine, create a pairing URL. This is a single-use token.
+
+    ```shell
+    npx t3 pair --tailscale
+    ```
+
+1. On the machine running the T3 Code desktop app:
+    1. Go to **Settings**.
+    1. Click on **Connections** → **Environments**.
+    1. Click **+ Add Environment**.
+
+        ![T3 Code Environments page with the Add environment button highlighted and machine names blurred](/images/t3-code/settings-environments-add.png)
+
+    1. Leave **Remote link** selected and paste the pairing URL into the **Host** field. Pasting the full URL fills in both the host and the pairing code for you.
+    1. Click **Add Environment**.
+
+        ![T3 Code Add Environment dialog with Remote link selected and the Host and Pairing code fields](/images/t3-code/add-environment.png)
+
+1. Repeat the previous 2 steps for each background machine.
+
+{{< alert class="warning" >}}
+**Note:** Treat pairing URLs and codes like passwords. Don't paste them anywhere that gets logged or shared.
+{{</alert>}}
+
+## Configure the Background Machines from the Desktop App
+
+Once a background machine is paired, you configure it from the desktop app. The settings apply to whichever machine is selected at the top of **Settings**, and provider installs and sign-ins happen on that machine, not the one you are sitting at.
+
+1. On the machine running the T3 Code desktop app, go to **Settings**.
+1. At the top of the settings, select the background machine.
+1. Click on **Labs** and turn on **Linked environments**. Both machines need this before you can link them.
+1. Click on **Providers** and add your providers like you did in [Connect Your AI Providers](/t3-code-setup#settings-connect-your-ai-providers). If the provider's CLI is missing on the background machine, T3 Code installs it for you.
+1. Sign in when T3 Code asks you to. Since you are signing in from another machine, the sign-in uses a code:
+    - **Claude**: After you sign in at claude.ai, it shows you a code to paste into T3 Code.
+    - **Codex**: T3 Code shows you a code to enter on OpenAI's sign-in page. The first time, you have to turn on device code sign-in in your ChatGPT security settings.
+1. Change any of the other settings from [the first post](/t3-code-setup) that you want on that machine too.
+1. Repeat for each background machine.
+
+## Link the Machines
+
+Pairing lets the desktop app talk to the machine. Linking is what lets the **agents** on one machine work with threads on another.
+
+1. On the machine running the T3 Code desktop app:
+    1. Go to **Settings** → **Labs** and turn on **Linked environments**. I leave this off until I am ready to link machines.
+
+        ![T3 Code Labs settings with Linked environments turned on](/images/t3-code/settings-labs-linked-environments.png)
+
+    1. Click on **Connections** → **Environments**.
+    1. Scroll down to the **Linked environments** section for each machine and click **Link several...**.
+
+        ![T3 Code Linked environments section with the Link several button highlighted and machine names blurred](/images/t3-code/settings-environments-link-several.png)
+
+    1. Click **Select all**.
+    1. Under **What agents here may do there**, select the permission level.
+    1. Check the **link back** checkbox (if it shows).
+    1. Click the **Link** button.
+
+        ![T3 Code Link several machines dialog with machine names blurred](/images/t3-code/link-several.png)
+
+Links are one way, so if the link back checkbox didn't show up, you need to link each background machine back to the desktop machine from the command line.
+
+1. On the machine running the T3 Code desktop app, create a pairing code. It is single use, so create a new one for each background machine.
+
+    ```shell
+    npx t3 pair --tailscale
+    ```
+
+1. On each background machine, run the following command with the desktop machine's Tailscale HTTPS URL and the pairing code.
+
+    ```shell
+    npx t3 environment link <tailscale https url> --pairing-code <token> --access <access-option>
+    ```
+
+    The access options are:
+
+    - `read-only`
+    - `approval-required`
+    - `auto-accept-edits`
+    - `auto`
+    - `full-access` (this is the one I normally use)
+
+    The default is `approval-required`. With anything less than `full-access`, agents can only change the threads on the other machine that they started themselves.
+
+A few things to know about links:
+
+- **Links are one way.** Linking machine A to machine B lets the agents on A work on B, not the other way around. That is why you want the link back.
+- **Links don't chain.** If A is linked to B and B is linked to C, the agents on A still can't reach C. Link every machine to every machine you want it to work with.
+- **Unused links expire.** A link that isn't used for 30 days expires, and you have to link the machines again. To remove a link on purpose, see {{< postlink "/t3-code-remove-linked-environments" >}}Removing Linked Environments and Revoking Connections{{< /postlink >}}.
+
+## Wrapping Up
+
+With your machines linked, T3 Code becomes one control panel for every computer you own. You can start a thread on whichever machine makes the most sense, move it when you need to, and let your agents hand work to each other across machines.
+
+Now that your machines are linked, see [Deciding Which Machine to Run a Thread On](/t3-code-threads#deciding-which-machine-to-run-a-thread-on) for how I pick which machine each thread runs on.
+
+## References
+
+- [Tailscale: Securely Connect All of Your Machines](/tailscale-setup)
+- [T3 Code Remote Access](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md)
+- [T3 Code Background Service](https://github.com/pingdotgg/t3code/blob/main/docs/user/background-service.md)
+- [Tailscale HTTPS Certificates](https://tailscale.com/docs/how-to/set-up-https-certificates)
