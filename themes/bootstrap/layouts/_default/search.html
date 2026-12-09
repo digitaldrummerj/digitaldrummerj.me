@@ -1,35 +1,64 @@
-{{define "main" }}
-
-<script language="Javascript" type="text/javascript">
-  function google_search() {
-    var query = document.getElementById('google-search').value;
-    window.open(
-      'https://www.google.com/search?q=' + query + '+site:' + '{{ .Site.BaseURL | absLangURL }}'
-    );
-  }
-</script>
+{{ define "main" }}
 <div class="container">
   <div class="row">
     <div class="col-lg-12">
-      <form id="search" onsubmit="google_search(); return false;">
-        <div class="form-group form-group-lg">
-          <input
-            type="text"
-            class="form-control"
-            id="google-search"
-            placeholder="Enter search term and hit enter"
-          />
-        </div>
-      </form>
+      {{ with site.SearchClient }}
+        {{/* Hugo's built-in search (0.172+). The index is built with the site; see [search] in config.toml. */}}
+        {{ $client := . }}
+        {{ if not hugo.IsDevelopment }}
+          {{ $client = $client | minify | fingerprint }}
+        {{ end }}
+        <form id="site-search" role="search" action="{{ "search/" | relURL }}" method="get">
+          <div class="form-group form-group-lg">
+            <label for="search-input" class="sr-only">Search posts</label>
+            <input
+              type="search"
+              class="form-control"
+              id="search-input"
+              name="q"
+              placeholder="Search posts"
+              autocomplete="off"
+              data-search-client="{{ $client.RelPermalink }}"
+            />
+          </div>
+        </form>
+        <p id="search-status" class="text-muted" aria-live="polite"></p>
+        <div id="search-results" class="list-group search-results"></div>
+        {{ $js := resources.Get "js/search.js" | minify }}
+        {{ if not hugo.IsDevelopment }}
+          {{ $js = $js | fingerprint }}
+        {{ end }}
+        <script src="{{ $js.RelPermalink }}" defer></script>
+      {{ else }}
+        {{/* Fallback when [search] is disabled: Google site search. */}}
+        <script language="Javascript" type="text/javascript">
+          function google_search() {
+            var query = document.getElementById('google-search').value;
+            window.open(
+              'https://www.google.com/search?q=' + query + '+site:' + '{{ site.BaseURL | absLangURL }}'
+            );
+          }
+        </script>
+        <form id="search" onsubmit="google_search(); return false;">
+          <div class="form-group form-group-lg">
+            <input
+              type="text"
+              class="form-control"
+              id="google-search"
+              placeholder="Enter search term and hit enter"
+            />
+          </div>
+        </form>
+      {{ end }}
     </div>
   </div>
 </div>
 <noscript>
   Search
-  <a href="https://www.google.com/search?q=site:{{ .Site.BaseURL | absLangURL }}" target="_blank"
+  <a href="https://www.google.com/search?q=site:{{ site.BaseURL | absLangURL }}" target="_blank"
     >Google</a
   >
   for:
-  <pre><code>search-term site: {{ .Site.BaseURL | absLangURL }} </code></pre>
+  <pre><code>search-term site: {{ site.BaseURL | absLangURL }} </code></pre>
 </noscript>
 {{ end }}

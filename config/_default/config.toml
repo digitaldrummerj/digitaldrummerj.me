@@ -103,6 +103,13 @@ enableRobotsTXT = true
   series = 'series'
   category = 'categories'
 
+# Built-in client-side search (Hugo 0.172+, experimental). Used by layouts/_default/search.html.
+[search]
+  enable = true
+  [[search.includes]]
+    kind = 'page'
+    path = '/posts/**'
+
 [permalinks]
   blog = "/:contentbasename/"
   page = "/:slug/"

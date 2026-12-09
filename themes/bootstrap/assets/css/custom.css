@@ -90,3 +90,23 @@ img {
 	 -moz-box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.23), 0 4px 15px 0 rgba(0, 0, 0, 0.20);
 	 box-shadow: 0 5px 11px 0 rgba(0, 0, 0, 0.23), 0 4px 15px 0 rgba(0, 0, 0, 0.20);
 }
+
+/* Search page (layouts/_default/search.html) */
+.search-results .search-result {
+	padding: 15px 20px;
+}
+.search-results .search-result .list-group-item-heading {
+	margin-top: 0;
+	margin-bottom: 8px;
+	font-size: 20px;
+}
+.search-results .search-result .list-group-item-text {
+	color: #555;
+	font-size: 16px;
+	line-height: 1.5;
+}
+.search-results mark {
+	padding: 0;
+	background-color: #fff3a3;
+	color: inherit;
+}
