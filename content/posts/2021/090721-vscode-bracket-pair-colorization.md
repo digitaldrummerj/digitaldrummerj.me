@@ -1,5 +1,5 @@
 ---
-categories: ["VSCode"]
+categories: ["vscode"]
 published: 2021-09-07T09:00:00Z
 
 url: '/vscode-bracket-pair-colorization/'

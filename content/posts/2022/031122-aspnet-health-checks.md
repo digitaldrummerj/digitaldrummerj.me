@@ -1,5 +1,5 @@
 ---
-categories: ['aspnet-core']
+categories: ["aspnet core"]
 published: 2022-03-11T13:00:00Z
 draft: false
 title: "ASP.NET Core - Add Health Checks"
