@@ -40,7 +40,7 @@ You also can configure Hugo (config.toml) to show a copyright notice and set the
 
 ```toml
 copyright = "2022 Justin James All rights reserved"
-languageCode = "en-us"
+locale = "en-us"
 
 [Author]
     name = "Justin James"

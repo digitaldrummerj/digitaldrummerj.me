@@ -6,7 +6,8 @@ buildDrafts = true
 buildFuture = true
 canonifyurls = false
 theme = "bootstrap"
-languageCode = "en"
+defaultContentLanguage="en"
+locale = "en-US"
 enableRobotsTXT = true
 [sitemap]
   changeFreq = "daily"
