@@ -1,6 +1,4 @@
 ---
-categories:
-- android
 published: 2016-04-13T00:00:00Z
 excerpt: "I rarely use my Dell tablet and when I went to use it again I couldn't remember
   the lock pattern.  No problem I thought I will just reset it but I had since changed

@@ -1,7 +1,6 @@
 ---
 categories:
 - debugging
-- chrome
 - gulp
 published: 2015-05-17T00:00:00Z
 excerpt: "When you release your web site to production, you should minify and concatenate

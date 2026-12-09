@@ -1,6 +1,4 @@
 ---
-categories:
-- angularjs
 published: 2016-01-25T00:00:00Z
 
 title: AngularJS - Communicating Between Parent And Child Scopes

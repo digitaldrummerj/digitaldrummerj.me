@@ -1,6 +1,4 @@
 ---
-categories:
-- angularjs
 published: 2016-01-21T00:00:00Z
 
 title: AngularJS In Action Book Review

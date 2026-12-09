@@ -1,7 +1,4 @@
 ---
-categories:
-- ionic
-- strongloop
 published: 2015-10-30T00:00:00Z
 excerpt: "After following Raymond Camden's [Strongloop Introduction](http://www.raymondcamden.com/tags/strongloop/),
   I was ready to update the [todo demo application](https://github.com/Ionic-AZ/Todo-Lab1-LocalStorage)

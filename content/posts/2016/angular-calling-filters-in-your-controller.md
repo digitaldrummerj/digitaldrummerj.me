@@ -1,6 +1,4 @@
 ---
-categories:
-- angularjs
 published: 2016-01-28T00:00:00Z
 
 title: AngularJS - Calling Filters in Your Angular Controller

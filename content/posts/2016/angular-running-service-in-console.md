@@ -1,6 +1,4 @@
 ---
-categories:
-- angularjs
 published: 2016-01-11T00:00:00Z
 excerpt: "Here is a quick tip for how you can run your Angular service and factory
   methods within the Chrome Dev Tools console.\n    \nNo longer will you have to go
