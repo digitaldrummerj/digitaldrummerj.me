@@ -15,7 +15,7 @@
                     {{ if eq $post.RelPermalink $.Page.RelPermalink }}
                         <li class="list-group-item active">{{ add $num 1 }} - This Article {{ partial "draft" . }}</li>
                     {{ else }}
-                        <li class="list-group-item"><a href="{{$post.RelPermalink}}">{{ add $num 1 }} - {{ $post.Params.title}}{{ partial "draft" . }}</a></li>
+                        <li class="list-group-item"><a href="{{$post.RelPermalink}}">{{ add $num 1 }} - {{ $post.Title }}{{ partial "draft" . }}</a></li>
                     {{end}}
                 {{end}}
             </ul>

@@ -19,7 +19,7 @@
             <div class="site-heading">
                 <h1>{{ .Title }}</h1>
                 <hr class="small">
-                {{ if isset .Params "description" }}<span class="subheading">{{ .Params.description }}</span>
+                {{ if .Description }}<span class="subheading">{{ .Description }}</span>
                 {{ else if and (.Site.Params.Description) (.IsHome)  }}
                   {{ with .Site.Params.Description }}<span class="subheading">{{ . }}</span>{{ end }}
                 {{end}}

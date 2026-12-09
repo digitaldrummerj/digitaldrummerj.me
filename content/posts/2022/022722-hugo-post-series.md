@@ -37,7 +37,7 @@ First, we need to create the partial that will generate the series html.
                 {{ else }}
                     <li class="list-group-item">
                         <a href="{{$post.Permalink}}">
-                            Part {{ add $num 1 }}: {{ $post.Params.title}}
+                            Part {{ add $num 1 }}: {{ $post.Title }}
                         </a>
                     </li>
                 {{end}}
@@ -150,7 +150,7 @@ To make it clear to the user where the post they are reading is in the series, w
 Then if the post is not the current post being read, we create a link to the post and display the part number and title of the post.
 
 ```html
-    <li class="list-group-item"><a href="{{$post.Permalink}}">Part {{ add $num 1 }}: {{ $post.Params.title}}</a></li>
+    <li class="list-group-item"><a href="{{$post.Permalink}}">Part {{ add $num 1 }}: {{ $post.Title }}</a></li>
 {{end}}
 ```
 

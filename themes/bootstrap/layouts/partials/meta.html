@@ -1,4 +1,4 @@
-{{ if .Params.Date }}
+{{ if and .IsPage (not .Date.IsZero) }}
   <span>
     <span class="fa fa-calendar"></span>
     <time datetime="{{ dateFormat (.Site.Params.DateForm | default "Mon, Jan 2, 2006") .Date }}">
