@@ -27,6 +27,15 @@ T3 Code is not another AI model and it does not sell you tokens. It runs the age
 
 It runs on macOS, Windows, and Linux. There are also iOS and Android apps.
 
+### A Few Terms to Know
+
+You will see these terms throughout this series:
+
+- **Environment**: A machine running the T3 Code server. It is the machine that has your code and your agent CLIs on it. The desktop app, a browser, and the phone app are clients that connect to one or more environments. When you only have one computer, it is both the environment and the client.
+- **Project**: A folder on an environment. It can be a single git repository, a folder with several repositories in it, or a plain folder.
+- **Thread**: A conversation with an agent about one task. A thread works either in the project's current checkout or in its own git worktree, which is a separate copy of the repository on its own branch, so several agents can work on the same project without stepping on each other.
+- **Permission mode**: How much an agent can do before it has to stop and ask you. You can set it for each thread, from asking before every command and file change all the way to full access.
+
 ## Why Use T3 Code?
 
 Here is what sold me on it.
@@ -65,7 +74,7 @@ Here is a quick side-by-side:
 | Pays for | That one subscription | Every subscription you already have |
 | Source code | Closed | Open source (MIT) |
 
-And once you do add a second machine, it gets even better. More on that in the Linking Multiple Machines Together post later in this series.
+And once you do add a second machine, it gets even better. {{< ifpublished url="/t3-code-linked-environments" else="More on that in an upcoming post on linking multiple machines together." >}}More on that in [Linking Multiple Machines Together](/t3-code-linked-environments).{{< /ifpublished >}}
 
 ## Install T3 Code
 
@@ -87,6 +96,17 @@ winget install T3Tools.T3Code
 
 > If you do not have WinGet installed, you can find the install instructions [here](https://learn.microsoft.com/en-us/windows/package-manager/winget/#install-winget)
 
+## Get Started on the Welcome Page
+
+The first time you open T3 Code, it shows the [Welcome page](https://t3.codes/docs/welcome-page). You can get up and running from this page without opening a terminal, and you only need one agent ready to start.
+
+- **Agents**: Claude Code, Codex, and Antigravity are listed first, followed by any other agents T3 Code finds on your computer. Click **Set up** next to an agent and T3 Code installs its CLI if it is missing, opens the sxfign-in page for you, and finishes the sign-in. **Set up all** does every agent that isn't ready yet, one after the other. Everything else is under **Add more agents**.
+- **Projects and conversations**: T3 Code looks for the projects and conversations you already have in Claude Code, Codex, and Pi and offers to import them. Git repositories you have used in the last 30 days with at least three conversations are already selected, and you can click **Review all** to change that. Conversations from the last 30 days come along so you can pick them up in T3 Code. The import keeps the first prompt and the most recent messages of each conversation, but not the tool calls or attachments.
+- **Phone**: Click **Set up**, scan the QR code with the iOS or Android app, and sign in to T3 Connect on both devices.
+
+Once an agent is ready, click **Start**.
+
+If you skipped the Welcome page or want to import more projects later, you can reopen it from **Settings** → **About** → **Welcome page** → **Open**.
 
 ## Configure T3 Code
 
@@ -134,7 +154,7 @@ Below are the settings I change. Anything I don't mention, I leave at the defaul
 
 Next, hook up the AI providers you have. T3 Code drives each provider's CLI, so you install and sign in to the CLI first and then add it in T3 Code. You only need one provider to get started, but the more you connect, the more you get out of T3 Code.
 
-Below I cover Claude Code, Codex and Github Copilot.  
+Below I cover Claude Code, Codex and Github Copilot. If you already set up an agent on the [Welcome page](#get-started-on-the-welcome-page), its CLI is installed and signed in, so you can skip the install and sign-in steps for it.
 
 #### Claude Code
 
@@ -269,7 +289,7 @@ These settings control the defaults for new projects and threads.
 
 - **Default model**: Personally, I use **Opus 5.5** on **Extra High**.  Yes I know that I will use more usage doing this but I also like the output it gives me and I am ok with the usage.  Plus I almost never hit my limits on my Ultra Plan ($200 USD).
 - **Fallback model**: I set this to **None**.
-- **Permissions**: I personally give **Full access** but understand that this gives the AI access to do what it essentially wants without asking you first.
+- **Permissions**: I personally give **Full access** but understand that this gives the AI access to do what it essentially wants without asking you first. The [permission modes docs](https://t3.codes/docs/permission-modes) explain what each of the other modes does.
 
   {{< alert class="warning" >}}
 **Note:** Full access means the agent can edit files and run commands without asking you first. I am comfortable with that on my machines, but if you are not, pick one of the modes that asks for approval.
@@ -289,7 +309,7 @@ The **Workspace** setting is only the default. The two options are **Current che
 | Setup | Nothing extra. Your dependencies are already installed | Each new worktree needs its dependencies installed. A `runOnWorktreeCreate` script in `t3.json` can do that for you |
 | Disk space | Nothing extra | Every worktree is another copy on disk. Turn on cleanup under **Settings** → **Worktrees** → **Cleanup** |
 
-I stick with **Current checkout** because I usually run one thread at a time per project. If you like having several agents work on the same repository at once, pick **New worktree**. I go deeper on this in {{< postlink "/t3-code-projects" >}}Setting Up Projects{{< /postlink >}}.
+I stick with **Current checkout** because I usually run one thread at a time per project. If you like having several agents work on the same repository at once, pick **New worktree**. {{< ifpublished url="/t3-code-projects" else="I go deeper on this in an upcoming post on projects." >}}I go deeper on this in [Your First Project](/t3-code-projects#current-checkout-or-new-worktree).{{< /ifpublished >}}
 
 ![T3 Code Threads settings for New projects and New threads](/images/t3-code/settings-threads.png)
 {.img-75}
@@ -324,6 +344,8 @@ Under **Code** → **Source control & issues**:
 - Sign in to GitHub if you use GitHub.
 - Sign in to any other source control provider you use.
 
+{{< ifpublished "/git-github-for-vibe-coders" >}}New to Git and GitHub? [Git and GitHub for Vibe Coders](/git-github-for-vibe-coders) covers what they are, why you want them even if you don't read code, and how to install and set them up.{{< /ifpublished >}}
+
 ![T3 Code Source control and issues settings showing the source control providers](/images/t3-code/settings-source-control.png)
 {.img-75}
 
@@ -336,15 +358,15 @@ Labs is near the bottom of the settings. These are newer features that you have 
 
 ![T3 Code Labs settings with Boring sidebar and Two-line folder rows turned on](/images/t3-code/settings-labs.png)
 
-Labs also has **Guest links** and **Linked environments**. I leave those off until I use them, so I turn them on in {{< postlink "/t3-code-threads#sharing-a-thread-with-guest-links" >}}Sharing a Thread with Guest Links{{< /postlink >}} and {{< postlink "/t3-code-linked-environments" >}}Linking Multiple Machines Together{{< /postlink >}}.
+Labs also has **Guest links** and **Linked environments**. {{< ifpublished url="/t3-code-threads" else="I cover Guest links in an upcoming post on using threads." >}}For details on using Guest links, see [Sharing a Thread with Guest Links](/t3-code-threads#sharing-a-thread-with-guest-links).{{< /ifpublished >}} {{< ifpublished url="/t3-code-linked-environments" else="I cover Linked environments in an upcoming post on linking multiple machines together." >}}For details on using Linked environments, see [Linking Multiple Machines Together](/t3-code-linked-environments).{{< /ifpublished >}}
 
-**Rinse and repeat this configuration on each machine running the desktop app.** Most of your machines will be running T3 Code as a background service and don't need the desktop app installed. I have the desktop app installed on my main desktop that I use when I am in the office and on my travel laptop, so I don't have to remote into my desktop to run T3 Code. I cover the background service machines in {{< postlink "/t3-code-linked-environments" >}}Linking Multiple Machines Together{{< /postlink >}}.
+**Rinse and repeat this configuration on each machine running the desktop app.** Most of your machines will be running T3 Code as a background service and don't need the desktop app installed. I have the desktop app installed on my main desktop that I use when I am in the office and on my travel laptop, so I don't have to remote into my desktop to run T3 Code. {{< ifpublished url="/t3-code-linked-environments" else="I cover the background service machines in an upcoming post on linking multiple machines together." >}}I cover the background service machines in [Linking Multiple Machines Together](/t3-code-linked-environments).{{< /ifpublished >}}
 
-Providers are installed and signed in on the machine that runs the agent, so every machine that runs agents, including the background service ones, needs its own provider setup. For the background service machines, you do that from the desktop app, which I cover in {{< postlink "/t3-code-linked-environments#configure-the-background-machines-from-the-desktop-app" >}}Configure the Background Machines from the Desktop App{{< /postlink >}}.
+Providers are installed and signed in on the machine that runs the agent, so every machine that runs agents, including the background service ones, needs its own provider setup. {{< ifpublished url="/t3-code-linked-environments" else="For the background service machines, you do that from the desktop app, which I also cover in an upcoming post." >}}For the background service machines, you do that from the desktop app, which I cover in [Configure the Background Machines from the Desktop App](/t3-code-linked-environments#configure-the-background-machines-from-the-desktop-app).{{< /ifpublished >}}
 
 ## Disable Telemetry
 
-T3 Code sends lightweight usage events, such as which provider and model you used and token counts. According to the [telemetry docs](https://github.com/pingdotgg/t3code/blob/main/docs/user/telemetry.md), your prompts, responses, file contents, and credentials are never included. If you would still rather turn it off, there is no setting in the app for it. You have to set an environment variable instead.
+T3 Code sends lightweight usage events, such as which provider and model you used and token counts. According to the [telemetry docs](https://t3.codes/docs/telemetry), your prompts, responses, file contents, and credentials are never included. If you would still rather turn it off, there is no setting in the app for it. You have to set an environment variable instead.
 
 **Desktop app on macOS / Linux**: Add this to your shell profile (for example `~/.zshrc`) and restart T3 Code.
 
@@ -358,7 +380,7 @@ export T3CODE_TELEMETRY_ENABLED=false
 [Environment]::SetEnvironmentVariable("T3CODE_TELEMETRY_ENABLED", "false", "User")
 ```
 
-**Background service machines**: These work differently, so I cover them in {{< postlink "/t3-code-linked-environments#set-up-the-service-on-each-background-machine" >}}Linking Multiple Machines Together{{< /postlink >}}, where you set up the service.
+**Background service machines**: {{< ifpublished url="/t3-code-linked-environments" else="These work differently, so I cover them in an upcoming post on linking multiple machines together, where you set up the service." >}}These work differently, so I cover them in [Linking Multiple Machines Together](/t3-code-linked-environments#set-up-the-service-on-each-background-machine), where you set up the service.{{< /ifpublished >}}
 
 ## Wrapping Up
 
