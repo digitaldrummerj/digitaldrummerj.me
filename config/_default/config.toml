@@ -19,8 +19,8 @@ enableRobotsTXT = true
   author = "Justin James"
   copyright = "Created with ♥ by <a href='/about/'>Justin James</a>. All content is the property of Justin James and digitaldrummerj.me. This blog, its content, and opinions are my own."
   DateForm = "January 2, 2006"
-  Description = "Web Developer, Tester, and Professional Speaker"
-  DescriptionMeta = "Web Developer, Tester and Professional Speaker; passionate about good code, automated testing, devops, and presenting."
+  Description = "Developer, Event Producer, and Professional Speaker"
+  DescriptionMeta = "Developer, Event Producer and Professional Speaker; passionate about good code, automated testing, devops, and presenting."
   Headshot = "/images/profile-image-display.png"
   postSummariesFrontPage = 5
   showReadTime = false
@@ -70,9 +70,6 @@ enableRobotsTXT = true
 [[params.social]]
   title = "envelope"
   url = "/contact/"
-[[params.social]]
-  title = "twitter"
-  url = "https://twitter.com/digitaldrummerj"
 
 [[menu.main]]
   name ="Home"
