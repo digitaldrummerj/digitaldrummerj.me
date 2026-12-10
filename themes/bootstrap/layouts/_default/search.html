@@ -8,6 +8,16 @@
         {{ if not hugo.IsDevelopment }}
           {{ $client = $client | minify | fingerprint }}
         {{ end }}
+        {{/* The search index has no dates or categories, so put them in a separate file, by URL, for search.js.
+             fingerprint adds a hash of the contents to the file name, so the name changes whenever the data does. */}}
+        {{ $info := dict }}
+        {{ range where site.RegularPages "Section" "posts" }}
+          {{ $info = merge $info (dict .RelPermalink (dict
+            "date" (dateFormat site.Params.DateForm .Date)
+            "categories" (.Params.categories | default slice)
+          )) }}
+        {{ end }}
+        {{ $postInfo := $info | jsonify | resources.FromString "search-data/post-info.json" | fingerprint }}
         <form id="site-search" role="search" action="{{ "search/" | relURL }}" method="get">
           <div class="form-group form-group-lg">
             <label for="search-input" class="sr-only">Search posts</label>
@@ -19,11 +29,23 @@
               placeholder="Search posts"
               autocomplete="off"
               data-search-client="{{ $client.RelPermalink }}"
+              data-post-info="{{ $postInfo.RelPermalink }}"
             />
           </div>
         </form>
         <p id="search-status" class="text-muted" aria-live="polite"></p>
         <div id="search-results" class="list-group search-results"></div>
+        <div id="search-help" class="search-help">
+          <h3>Search Tips</h3>
+          <ul>
+            <li><strong>All of your words.</strong> Every word has to be in the post, so add words to narrow it down. <a href="?q=angular+testing">angular testing</a></li>
+            <li><strong>An exact phrase.</strong> Put quotes around words to find them side by side, in that order. <a href="?q=%22visual+studio%22">"visual studio"</a></li>
+            <li><strong>Part of a word.</strong> Results show up before you finish typing. <a href="?q=shortc">shortc</a> finds shortcodes and shortcuts.</li>
+            <li><strong>Any form of a word.</strong> <a href="?q=deploying">deploying</a> also finds deploy and deployed.</li>
+            <li><strong>Small typos are OK.</strong> <a href="?q=angualr">angualr</a> still finds the Angular posts.</li>
+            <li><strong>Capital letters don't matter.</strong></li>
+          </ul>
+        </div>
         {{ $js := resources.Get "js/search.js" | minify }}
         {{ if not hugo.IsDevelopment }}
           {{ $js = $js | fingerprint }}
@@ -34,9 +56,9 @@
         <script language="Javascript" type="text/javascript">
           function google_search() {
             var query = document.getElementById('google-search').value;
-            window.open(
-              'https://www.google.com/search?q=' + query + '+site:' + '{{ site.BaseURL | absLangURL }}'
-            );
+            // Hugo template actions can't go inside a template literal, so the site URL goes in a variable first.
+            var site = '{{ site.BaseURL | absLangURL }}';
+            window.open(`https://www.google.com/search?q=${query}+site:${site}`);
           }
         </script>
         <form id="search" onsubmit="google_search(); return false;">

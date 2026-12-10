@@ -22,3 +22,10 @@ command = "hugo --environment staging --gc --minify -b $DEPLOY_PRIME_URL"
 [context.staging.environment]
 HUGO_VERSION = "0.172.0"
 HUGO_ENV = "staging"
+
+# Search page dates and categories (layouts/_default/search.html). The file name has a hash of
+# its contents, so a changed file gets a new name and the old one can be cached for a year.
+[[headers]]
+for = "/search-data/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"

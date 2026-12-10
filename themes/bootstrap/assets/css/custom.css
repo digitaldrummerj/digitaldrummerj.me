@@ -100,6 +100,15 @@ img {
 	margin-bottom: 8px;
 	font-size: 20px;
 }
+.search-results .search-result .search-result-meta {
+	margin: 0 0 8px;
+	color: #666;
+	font-size: 14px;
+	font-style: italic;
+}
+.search-results .search-result .search-result-meta > span + span {
+	margin-left: 15px;
+}
 .search-results .search-result .list-group-item-text {
 	color: #555;
 	font-size: 16px;
@@ -109,4 +118,39 @@ img {
 	padding: 0;
 	background-color: #fff3a3;
 	color: inherit;
+}
+.search-help {
+	margin-bottom: 30px;
+	padding: 20px 25px;
+	background-color: #f5f6fb;
+	border-left: 4px solid #4b56a8;
+	border-radius: 4px;
+}
+.search-help h3 {
+	margin-top: 0;
+}
+.search-help ul {
+	margin-bottom: 0;
+	padding-left: 20px;
+}
+.search-help li {
+	margin-bottom: 8px;
+	font-size: 16px;
+}
+.search-help a {
+	padding: 1px 6px;
+	font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+	font-size: 14px;
+	white-space: nowrap;
+	background-color: #fff;
+	border: 1px solid #d5d8ec;
+	border-radius: 4px;
+	color: #4b56a8;
+	text-decoration: none;
+}
+.search-help a:hover,
+.search-help a:focus {
+	color: #fff;
+	background-color: #4b56a8;
+	border-color: #4b56a8;
 }
