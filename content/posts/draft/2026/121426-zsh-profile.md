@@ -44,6 +44,8 @@ Here is what each tool is for:
 | [fzf](https://github.com/junegunn/fzf) | Fuzzy finder, used for interactive `cd` |
 | [jq](https://jqlang.org/) | Reads JSON. My bookmarks are stored in a JSON file |
 
+{{< ifpublished "/git-github-for-vibe-coders" >}}The install steps below also install Git and the GitHub CLI. If those are new to you, [Git and GitHub for Vibe Coders](/git-github-for-vibe-coders) covers what they are and how to set them up.{{< /ifpublished >}}
+
 You also need a [Nerd Font](https://www.nerdfonts.com/). Oh My Posh and eza use the extra icons in a Nerd Font. Without one, you get empty boxes instead of icons.
 
 ### macOS

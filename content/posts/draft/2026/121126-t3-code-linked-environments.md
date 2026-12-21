@@ -83,7 +83,7 @@ Do these steps on every machine that will run the T3 service. These machines don
     T3CODE_TAILSCALE_SERVE=true
     ```
 
-    If you want to turn off telemetry on this machine, add this line too. The background service doesn't read your shell profile, so the steps in [Disable Telemetry](/t3-code-setup#disable-telemetry) don't work here. `service.env` is where the service gets its [environment variables](https://github.com/pingdotgg/t3code/blob/main/docs/user/background-service.md#configure-the-service-environment).
+    If you want to turn off telemetry on this machine, add this line too. The background service doesn't read your shell profile, so the steps in [Disable Telemetry](/t3-code-setup#disable-telemetry) don't work here. `service.env` is where the service gets its [environment variables](https://t3.codes/docs/background-service#configure-the-service-environment).
 
     ```text
     T3CODE_TELEMETRY_ENABLED=false
@@ -136,8 +136,28 @@ Once a background machine is paired, you configure it from the desktop app. The 
 1. Sign in when T3 Code asks you to. Since you are signing in from another machine, the sign-in uses a code:
     - **Claude**: After you sign in at claude.ai, it shows you a code to paste into T3 Code.
     - **Codex**: T3 Code shows you a code to enter on OpenAI's sign-in page. The first time, you have to turn on device code sign-in in your ChatGPT security settings.
+1. Click on **Threads** and pick the default **Permissions** for new threads on that machine. I explain the options in [Permission Modes](#permission-modes) below.
 1. Change any of the other settings from [the first post](/t3-code-setup) that you want on that machine too.
 1. Repeat for each background machine.
+
+### Permission Modes
+
+A permission mode controls when an agent has to stop and ask you before it runs a command or changes a file. There are four of them:
+
+| Mode | What the agent does |
+| --- | --- |
+| **Supervised** | Asks you before every command and file change. |
+| **Auto-accept edits** | Edits files without asking, but can still ask before running commands. |
+| **Auto** | Lets the provider's own safety review approve the routine actions and only asks you about the risky ones. |
+| **Full access** | Runs commands and edits files without asking. |
+
+Whichever mode you pick, the agent can still ask you clarifying questions. Not every provider supports every mode, and a provider that doesn't support the one you picked falls back to asking you.
+
+The default for new threads is a setting on **each machine**, not on the desktop app, and it starts out as **Full access**. That matters on the background machines, since you aren't sitting in front of them to watch what the agent is doing. If you want a machine to ask first, change it on that machine. To change every machine at once, select **All environments** at the top of the settings instead of a single machine.
+
+You can also change the mode for a single thread from the composer with **Cmd+Shift+A** (Mac) or **Ctrl+Shift+A** (Windows), or from the **Permissions** menu in the model picker.
+
+I use **Full access** on all of my machines. If you are not comfortable with that, **Auto** only stops to ask about the risky actions, so it interrupts you far less than **Supervised**.
 
 ## Link the Machines
 
@@ -154,7 +174,7 @@ Pairing lets the desktop app talk to the machine. Linking is what lets the **age
         ![T3 Code Linked environments section with the Link several button highlighted and machine names blurred](/images/t3-code/settings-environments-link-several.png)
 
     1. Click **Select all**.
-    1. Under **What agents here may do there**, select the permission level.
+    1. Under **What agents here may do there**, select the permission level. These are the same as the [permission modes](#permission-modes), plus a read-only level. An agent working on another machine never gets more than the link's level or its own thread's permission mode, whichever is lower.
     1. Check the **link back** checkbox (if it shows).
     1. Click the **Link** button.
 
@@ -199,6 +219,9 @@ Now that your machines are linked, see [Deciding Which Machine to Run a Thread O
 ## References
 
 - [Tailscale: Securely Connect All of Your Machines](/tailscale-setup)
-- [T3 Code Remote Access](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md)
-- [T3 Code Background Service](https://github.com/pingdotgg/t3code/blob/main/docs/user/background-service.md)
+- [T3 Code Install](https://t3.codes/docs/install)
+- [T3 Code Remote Access](https://t3.codes/docs/remote-access)
+- [T3 Code Running in the Background](https://t3.codes/docs/background-service)
+- [T3 Code Permission Modes](https://t3.codes/docs/permission-modes)
+- [T3 Code Settings and Project Overrides](https://t3.codes/docs/project-settings)
 - [Tailscale HTTPS Certificates](https://tailscale.com/docs/how-to/set-up-https-certificates)

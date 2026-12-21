@@ -1,16 +1,17 @@
 ---
 categories: ["AI", "t3 code", "developer tools"]
-published: 2026-12-09T13:00:00Z
+published: 2026-12-23T13:00:00Z
 draft: true
 title: "T3 Code: Using Threads"
 url: '/t3-code-threads'
 series: ["Using T3 Code"]
 toc: true
+tocEnd: 2
 ---
 
 Threads are where the work happens in T3 Code. Every conversation with an agent is a thread, and once you get going, you end up with a lot of them. Some need to work together, some need to be cleaned up when they are done, some you want to show to someone else, and once you have more than one machine, every one of them needs a place to run.
 
-In this post I am going to cover how to get your threads talking to each other, why you need to settle your threads, how to share a thread with a guest, and how to decide which machine a thread runs on.
+In this post I am going to cover how to get your threads talking to each other, why you need to settle (clean up) your threads, how to share a thread with someone, and how to decide which machine a thread runs on.
 
 <!--more-->
 
@@ -400,14 +401,17 @@ Threads are where all of the work in T3 Code happens. Get them talking to each o
 
 ## References
 
-- [T3 Code Subagents](https://github.com/pingdotgg/t3code/blob/main/docs/user/subagents.md)
-- [T3 Code Composer](https://github.com/pingdotgg/t3code/blob/main/docs/user/composer.md)
-- [T3 Code Prompt Links](https://github.com/pingdotgg/t3code/blob/main/docs/user/prompt-links.md)
-- [T3 Code Outside Agents](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md)
-- [T3 Code Thread Sidebar: Settle, Snooze, and Archive](https://github.com/pingdotgg/t3code/blob/main/docs/user/thread-sidebar.md#settle-snooze-and-archive)
-- [T3 Code t3.json](https://github.com/pingdotgg/t3code/blob/main/docs/user/t3-json.md)
-- [T3 Code Project Settings](https://github.com/pingdotgg/t3code/blob/main/docs/user/project-settings.md)
-- [T3 Code Guest Links](https://github.com/pingdotgg/t3code/blob/main/docs/user/guest-links.md)
-- [T3 Code Remote Access](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md)
-- [T3 Code Keybindings](https://github.com/pingdotgg/t3code/blob/main/docs/user/keybindings.md)
-- [T3 Code Background Service](https://github.com/pingdotgg/t3code/blob/main/docs/user/background-service.md)
+- [T3 Code Subagents](https://t3.codes/docs/subagents)
+- [T3 Code Messages and Context](https://t3.codes/docs/composer)
+- [T3 Code Permission Modes](https://t3.codes/docs/permission-modes)
+- [T3 Code Diffs and Workspace Files](https://t3.codes/docs/diffs)
+- [T3 Code Activity Log](https://t3.codes/docs/activity-log)
+- [T3 Code Prompt Links](https://t3.codes/docs/prompt-links)
+- [T3 Code Outside Agents](https://t3.codes/docs/outside-agents)
+- [T3 Code Working with Threads: Settle, Snooze, and Archive](https://t3.codes/docs/thread-sidebar#settle-snooze-and-archive)
+- [T3 Code t3.json](https://t3.codes/docs/t3-json)
+- [T3 Code Project Settings](https://t3.codes/docs/project-settings)
+- [T3 Code Guest Links](https://t3.codes/docs/guest-links)
+- [T3 Code Remote Access](https://t3.codes/docs/remote-access)
+- [T3 Code Keybindings](https://t3.codes/docs/keybindings)
+- [T3 Code Background Service](https://t3.codes/docs/background-service)

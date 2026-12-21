@@ -149,7 +149,7 @@ That wraps up the Setting Up T3 Code series. If you missed any of the earlier po
 
 ## References
 
-- [T3 Code Remote Access: Manage or Revoke Access](https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md#manage-or-revoke-access)
-- [T3 Code Background Service](https://github.com/pingdotgg/t3code/blob/main/docs/user/background-service.md)
-- [T3 Code CLI](https://github.com/pingdotgg/t3code/blob/main/docs/user/cli.md)
+- [T3 Code Remote Access: Manage or Revoke Access](https://t3.codes/docs/remote-access#manage-or-revoke-access)
+- [T3 Code Background Service](https://t3.codes/docs/background-service)
+- [T3 Code CLI](https://t3.codes/docs/cli)
 - [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)

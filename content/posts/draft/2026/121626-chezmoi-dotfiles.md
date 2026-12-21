@@ -103,6 +103,8 @@ The [install page](https://www.chezmoi.io/install/) also lists Chocolatey, Scoop
 
 On Windows you also need git. If you followed the Windows steps in my [zsh post](/zsh-profile#windows), you already have it from Git for Windows.
 
+{{< ifpublished "/git-github-for-vibe-coders" >}}chezmoi keeps your dotfiles in a Git repository and syncs them through GitHub. If Git and GitHub are new to you, read [Git and GitHub for Vibe Coders](/git-github-for-vibe-coders) first. It covers installing Git and the GitHub CLI, signing in to GitHub, and telling Git who you are.{{< /ifpublished >}}
+
 ## Start Using chezmoi on Your First Machine
 
 These steps follow the [chezmoi quick start](https://www.chezmoi.io/quick-start/). Do them once, on the machine that has the dotfiles you want to keep. The commands are the same on macOS and Windows. On Windows I run them in Git Bash.
