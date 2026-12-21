@@ -109,7 +109,7 @@ Do these steps on every machine that will run the T3 service. These machines don
 
 1. On the machine running the T3 Code desktop app:
     1. Go to **Settings**.
-    1. Click on **Connections** → **Environments**.
+    1. Click on **Connections** -> **Environments**.
     1. Click **+ Add Environment**.
 
         ![T3 Code Environments page with the Add environment button highlighted and machine names blurred](/images/t3-code/settings-environments-add.png)
@@ -144,11 +144,11 @@ Once a background machine is paired, you configure it from the desktop app. The 
 Pairing lets the desktop app talk to the machine. Linking is what lets the **agents** on one machine work with threads on another.
 
 1. On the machine running the T3 Code desktop app:
-    1. Go to **Settings** → **Labs** and turn on **Linked environments**. I leave this off until I am ready to link machines.
+    1. Go to **Settings** -> **Labs** and turn on **Linked environments**. I leave this off until I am ready to link machines.
 
         ![T3 Code Labs settings with Linked environments turned on](/images/t3-code/settings-labs-linked-environments.png)
 
-    1. Click on **Connections** → **Environments**.
+    1. Click on **Connections** -> **Environments**.
     1. Scroll down to the **Linked environments** section for each machine and click **Link several...**.
 
         ![T3 Code Linked environments section with the Link several button highlighted and machine names blurred](/images/t3-code/settings-environments-link-several.png)

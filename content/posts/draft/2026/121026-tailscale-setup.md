@@ -78,7 +78,7 @@ Before you start adding devices, take a few minutes to configure your tailnet. S
 
 By default, any device that signs in to your Tailscale account joins your tailnet. I turn on device approval so that no device can join until I approve it in the admin console. If someone ever gets into the account you sign in with, they still can't add their own machine to your tailnet without you noticing.
 
-1. Go to **Settings** → **Device management**.
+1. Go to **Settings** -> **Device management**.
 1. Under **Device Approval**, toggle on **Manually approve new devices**.
 
 ### Pick Your Tailnet DNS Name
@@ -147,7 +147,7 @@ Only do this for machines you trust and that are physically secure.
 
 If you want to use Mullvad's servers as exit nodes:
 
-1. Go to **Settings** → **General**.
+1. Go to **Settings** -> **General**.
 1. Scroll down to **Mullvad VPN** and click **Configure**.
 1. Complete the checkout.
 1. Back in the **Mullvad VPN** section, click **Add devices**.

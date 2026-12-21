@@ -141,7 +141,7 @@ When you settle a thread:
 - **Watching its pull request stops.**
 - **It isn't restarted after an update or reboot.** T3 Code automatically resumes active threads after a restart, but it leaves settled threads alone.
 
-Settling also helps with disk space. If you turn on worktree cleanup under **Settings** → **Worktrees** → **Cleanup**, one of the triggers is "days after settlement," so the worktrees of settled threads get cleaned up for you.
+Settling also helps with disk space. If you turn on worktree cleanup under **Settings** -> **Worktrees** -> **Cleanup**, one of the triggers is "days after settlement," so the worktrees of settled threads get cleaned up for you.
 
 ### Settle vs. Snooze vs. Archive
 
@@ -151,7 +151,7 @@ T3 Code has three ways to get a thread out of your way, and they do different th
 | --- | --- | --- |
 | **Settle** | The task is done for now | Moves to **Settled**, stays searchable, and any new message brings it back |
 | **Snooze** | You want to come back to it later | Hidden until the time you pick, but it keeps working in the background and wakes up early for approvals, questions, errors, or new messages |
-| **Archive** | You never want to see it again | Leaves the sidebar and search, lives in **Settings** → **Archive**, and refuses new messages until you unarchive it |
+| **Archive** | You never want to see it again | Leaves the sidebar and search, lives in **Settings** -> **Archive**, and refuses new messages until you unarchive it |
 
 Most of the time, settle is the one you want.
 
@@ -174,7 +174,7 @@ Settled the wrong thread? A toast pops up for 5 seconds with an undo, or press *
 
 ### Let T3 Code Settle Threads Automatically
 
-Settling by hand works, but letting T3 Code do it for you is better. The auto-settle settings are under **Settings** → **Threads** → **Auto-settle**.
+Settling by hand works, but letting T3 Code do it for you is better. The auto-settle settings are under **Settings** -> **Threads** -> **Auto-settle**.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -240,11 +240,11 @@ T3 Code's **guest links** let you share a single thread with someone in their br
 
 Guest links have two requirements on the machine that runs the thread:
 
-1. **Guest links turned on.** Go to **Settings** → **Labs** and turn on **Guest links**. I leave this off until I want to share a thread.
+1. **Guest links turned on.** Go to **Settings** -> **Labs** and turn on **Guest links**. I leave this off until I want to share a thread.
 
     ![T3 Code Labs settings with Guest links turned on](/images/t3-code/settings-labs-guest-links.png)
 
-1. **T3 Connect signed in and turned on.** Your guest's browser reaches the thread through T3 Connect, so the machine has to be signed in to T3 Connect, with T3 Connect turned on under **Settings** → **Sharing & access**, and it has to stay online while your guest is using the link.
+1. **T3 Connect signed in and turned on.** Your guest's browser reaches the thread through T3 Connect, so the machine has to be signed in to T3 Connect, with T3 Connect turned on under **Settings** -> **Sharing & access**, and it has to stay online while your guest is using the link.
 
 {{< alert class="warning" >}}
 **Note:** Guest links need T3 Connect even if you {{< postlink "/t3-code-linked-environments" >}}link your machines together over Tailscale{{< /postlink >}}. Your guest isn't on your tailnet, so Tailscale can't get them to your thread.
@@ -336,7 +336,7 @@ Only machines that have the project are useful here. If you pick a machine that 
 
 If you have the same projects on several machines, T3 Code can pick the machine for you.
 
-1. Go to **Settings** → **Connections** → **Environments**.
+1. Go to **Settings** -> **Connections** -> **Environments**.
 1. Turn on **Automatically balance load**.
 1. Set each machine to **Prefer**, **Normal**, or **Manual only**.
 

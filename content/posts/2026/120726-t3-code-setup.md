@@ -106,7 +106,7 @@ The first time you open T3 Code, it shows the [Welcome page](https://t3.codes/do
 
 Once an agent is ready, click **Start**.
 
-If you skipped the Welcome page or want to import more projects later, you can reopen it from **Settings** → **About** → **Welcome page** → **Open**.
+If you skipped the Welcome page or want to import more projects later, you can reopen it from **Settings** -> **About** -> **Welcome page** -> **Open**.
 
 ## Configure T3 Code
 
@@ -307,7 +307,7 @@ The **Workspace** setting is only the default. The two options are **Current che
 | Seeing the changes | Your editor shows them right away | They live in the worktree's folder, so you review them in T3 Code or open that folder |
 | Several threads on one project | They share the same folder and branch, so they can trip over each other's edits, and T3 Code won't let you switch branches while one is running | Each thread has its own folder and branch, so they can run side by side |
 | Setup | Nothing extra. Your dependencies are already installed | Each new worktree needs its dependencies installed. A `runOnWorktreeCreate` script in `t3.json` can do that for you |
-| Disk space | Nothing extra | Every worktree is another copy on disk. Turn on cleanup under **Settings** → **Worktrees** → **Cleanup** |
+| Disk space | Nothing extra | Every worktree is another copy on disk. Turn on cleanup under **Settings** -> **Worktrees** -> **Cleanup** |
 
 I stick with **Current checkout** because I usually run one thread at a time per project. If you like having several agents work on the same repository at once, pick **New worktree**. {{< ifpublished url="/t3-code-projects" else="I go deeper on this in an upcoming post on projects." >}}I go deeper on this in [Your First Project](/t3-code-projects#current-checkout-or-new-worktree).{{< /ifpublished >}}
 
@@ -339,7 +339,7 @@ T3 Code has a built-in browser that your agents can use. Importing your browser 
 
 ### Settings: Source Control and Issues
 
-Under **Code** → **Source control & issues**:
+Under **Code** -> **Source control & issues**:
 
 - Sign in to GitHub if you use GitHub.
 - Sign in to any other source control provider you use.

@@ -151,7 +151,7 @@ If VS Code asks for the platform of the remote host, pick **macOS**, **Windows**
 
 ## Troubleshooting
 
-- **T3 Code says No SSH route to the machine.** T3 Code couldn't find an address to use. Make sure Tailscale is running on that machine with MagicDNS turned on, and that its SSH server is running. You can also tell T3 Code exactly how to reach it: go to **Settings** → **Connections** → **Environments**, click **Routes** on the machine's row, and add an SSH route with `username@host` or an SSH alias from your `~/.ssh/config`.
+- **T3 Code says No SSH route to the machine.** T3 Code couldn't find an address to use. Make sure Tailscale is running on that machine with MagicDNS turned on, and that its SSH server is running. You can also tell T3 Code exactly how to reach it: go to **Settings** -> **Connections** -> **Environments**, click **Routes** on the machine's row, and add an SSH route with `username@host` or an SSH alias from your `~/.ssh/config`.
 - **Permission denied.** The other machine doesn't trust your key. Repeat the steps in [Set Up an SSH Key](#set-up-an-ssh-key), and on Windows double check that the key went into the right file for your account type.
 - **Wrong username.** T3 Code uses the account that runs T3 Code on the other machine. If you log in to that machine with a different account, add an SSH route with the right username as described above.
 - **It connects, but the folder is empty or missing.** Make sure the thread's project is checked out on that machine. If the thread uses a worktree, the worktree has to still exist.

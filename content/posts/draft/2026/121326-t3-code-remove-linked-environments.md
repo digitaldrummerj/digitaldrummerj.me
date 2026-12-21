@@ -28,7 +28,7 @@ Connecting machines in T3 Code takes a few layers, like pairing, linking, and T3
 
 Unlinking stops the agents on one machine from working with the threads on another. Your threads stay where they are on both machines.
 
-1. Go to **Settings** → **Connections** → **Environments**.
+1. Go to **Settings** -> **Connections** -> **Environments**.
 1. Scroll down to **Linked environments**.
 1. Click **Forget** next to the machine.
 1. Confirm. Agents on this machine stop working on that machine, and their session on that machine ends too, if it answers.
@@ -52,7 +52,7 @@ npx t3 environment unlink <environment-id>
 
 Removing an environment makes your desktop app forget a machine you paired with it. The machine and its threads aren't touched. They just stop showing up in this app.
 
-1. Go to **Settings** → **Connections** → **Environments**.
+1. Go to **Settings** -> **Connections** -> **Environments**.
 1. Click the three dots at the end of the machine's row.
 1. Click **Remove from this device**.
 1. Confirm. This forgets the machine's pairing, credentials, and cached threads in this app.
@@ -63,7 +63,7 @@ If you only want to hide a machine for a while, switch off the toggle on its row
 
 The steps above clean things up on your side. To make sure a machine, phone, or app can't connect to **this** machine anymore, revoke its access here.
 
-1. Go to **Settings** → **Connections** → **Sharing & access**.
+1. Go to **Settings** -> **Connections** -> **Sharing & access**.
 1. Under **Authorized clients**, click **Revoke** next to the client you want to cut off.
 
 If you aren't sure which client is which, **Revoke all other clients** signs out everything except the app you are using. They have to pair again with a new pairing link before they can reconnect.
