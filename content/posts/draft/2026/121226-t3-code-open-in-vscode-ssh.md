@@ -4,7 +4,7 @@ published: 2026-12-12T13:00:00Z
 draft: true
 title: "T3 Code: Opening a Project in VS Code over SSH"
 url: '/t3-code-open-in-vscode-ssh'
-series: ["Using T3 Code"]
+series: ["Setting Up T3 Code"]
 toc: true
 ---
 
