@@ -142,7 +142,6 @@ Since you turned on device approval, a new device can't connect until you approv
 1. In the Tailscale app, click **Sign in**.
 
     ![Tailscale Windows app showing Needs authentication with the Sign in button highlighted](/images/tailscale/win-sign-in.png)
-    {.img-75}
 
 1. Sign in on the Tailscale website with the same account you used to create your tailnet.
 1. Click **Connect**.
